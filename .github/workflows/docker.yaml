@@ -100,7 +100,7 @@ jobs:
         run: |
           git clone https://${GIT_USERNAME}:${CONFIG_PAT}@github.com/mdt-smartcare/deploy-scripts.git
           cd deploy-scripts
-          git checkout SC-427
+          git checkout main
 
       - name: Update image tag
         env:
@@ -110,7 +110,7 @@ jobs:
           IMAGE_TAG: ${{ github.sha }}
         run: |
           cd deploy-scripts
-          git checkout SC-427
+          git checkout main
 
           ECR_URI=${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPO}
 
@@ -122,4 +122,4 @@ jobs:
 
           git add Kubernetes/deployment/gatewaydepoyment.yaml
           git commit -m "ci: update image to ${IMAGE_TAG}"
-          git push origin SC-427
+          git push origin main
