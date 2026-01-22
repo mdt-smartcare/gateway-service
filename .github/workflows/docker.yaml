@@ -95,8 +95,8 @@ jobs:
     steps:
       - name: Clone GitOps repo (username + token)
         env:
-          GIT_USERNAME: mdt-smartcare
-          CONFIG_PAT:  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
+          GIT_USERNAME: ${{ secrets.GIT_USERNAME }}
+          CONFIG_PAT: ${{ secrets.CONFIG_PAT }}
         run: |
           git clone https://${GIT_USERNAME}:${CONFIG_PAT}@github.com/mdt-smartcare/deploy-scripts.git
           cd deploy-scripts
