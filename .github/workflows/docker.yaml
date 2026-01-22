@@ -110,14 +110,16 @@ jobs:
           IMAGE_TAG: ${{ github.sha }}
         run: |
           cd deploy-scripts
+          git checkout SC-427
+
           ECR_URI=${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPO}
 
           sed -i "s|image: .*|image: ${ECR_URI}:${IMAGE_TAG}|" \
-            SC-427/Kubernetes/deployment/keyclockdeployment.yaml
+            Kubernetes/deployment/gatewaydepoyment.yaml
 
           git config user.name "ci-bot"
           git config user.email "ci-bot@github.com"
 
-          git add SC-427/Kubernetes/deployment/keyclockdeployment.yaml
+          git add Kubernetes/deployment/gatewaydepoyment.yaml
           git commit -m "ci: update image to ${IMAGE_TAG}"
           git push origin SC-427
